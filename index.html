@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food is Medicine — University of Arizona & Georgia Tech</title>
+  <meta name="description" content="A personalized, AI-powered food-as-medicine tool for community nutrition programs. A collaboration between the University of Arizona and the ARTISAN Center at Georgia Tech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Shared navy — structural anchor for both institutions */
+      --navy:       #002147;
+      --navy-light: #003366;
+      --navy-pale:  #e8edf5;
+
+      /* UA Cardinal */
+      --cardinal:       #CC0033;
+      --cardinal-light: #e8204a;
+      --cardinal-pale:  #fdf0f2;
+
+      /* GT Gold */
+      --gold:       #B3A369;
+      --gold-dark:  #8a7c4e;
+      --gold-pale:  #faf8f0;
+      --gold-light: #d4c98a;
+
+      /* Neutrals */
+      --cream:      #f8f5ef;
+      --cream-dark: #ede8df;
+      --white:      #ffffff;
+      --text:       #1a1a18;
+      --text-muted: #52524e;
+      --text-light: #8a8a85;
+      --border:     rgba(0,33,71,0.10);
+
+      /* Food accent — warm green kept subtle */
+      --leaf:       #2a6647;
+      --leaf-pale:  #ecf3ee;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── INSTITUTION BANNER ─────────────────────── */
+    .inst-banner {
+      background: var(--navy);
+      padding: 0.55rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+      gap: 2.5rem; flex-wrap: wrap;
+    }
+    .inst-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .inst-item.ua { color: #e8a0ae; }
+    .inst-item.gt { color: #d4c98a; }
+    .inst-divider {
+      width: 1px; height: 18px;
+      background: rgba(255,255,255,0.18);
+    }
+    .inst-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .inst-dot.ua { background: var(--cardinal); }
+    .inst-dot.gt { background: var(--gold); }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248,245,239,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem; color: var(--navy);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.875rem; color: var(--text-muted);
+      text-decoration: none; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--cardinal) !important;
+      color: var(--white) !important;
+      padding: 7px 18px; border-radius: 6px;
+    }
+    .nav-cta:hover { background: var(--cardinal-light) !important; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 2rem 4rem; gap: 4rem;
+      min-height: calc(100vh - 96px);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow-pill {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+    }
+    .eyebrow-pill.ua {
+      background: var(--cardinal-pale); color: var(--cardinal);
+      border: 1px solid rgba(204,0,51,0.2);
+    }
+    .eyebrow-pill.gt {
+      background: var(--gold-pale); color: var(--gold-dark);
+      border: 1px solid rgba(179,163,105,0.4);
+    }
+    .eyebrow-sep {
+      font-size: 0.75rem; color: var(--text-light);
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+      line-height: 1.1; color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .accent-red { color: var(--cardinal); font-style: italic; }
+    .hero-desc {
+      font-size: 1.1rem; color: var(--text-muted);
+      line-height: 1.75; max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--navy); color: var(--white);
+      padding: 13px 26px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--navy);
+      padding: 13px 26px; border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { background: var(--navy-pale); transform: translateY(-1px); }
+
+    /* ── HERO ART ───────────────────────────────── */
+    .hero-art { display: flex; justify-content: center; align-items: center; }
+    .hero-art svg { width: 100%; max-width: 520px; }
+
+    /* ── COLLAB STRIP ───────────────────────────── */
+    .collab-strip {
+      background: var(--navy);
+      padding: 2rem;
+    }
+    .collab-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 2rem;
+    }
+    .collab-school {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.6rem; text-align: center;
+    }
+    .collab-school-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; color: var(--white);
+    }
+    .collab-school-sub {
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      font-weight: 500;
+    }
+    .collab-school-sub.ua { color: #e8a0ae; }
+    .collab-school-sub.gt { color: #d4c98a; }
+    .collab-badge {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .collab-badge.ua { background: var(--cardinal); }
+    .collab-badge.gt { background: var(--gold-dark); }
+    .collab-divider {
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .collab-x {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem; color: rgba(255,255,255,0.3);
+    }
+    .collab-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+    }
+
+    /* ── SECTIONS SHARED ────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .eyebrow-navy { color: var(--navy); }
+    .eyebrow-cardinal { color: var(--cardinal); }
+    .eyebrow-gold { color: var(--gold-dark); }
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      line-height: 1.2; max-width: 640px; margin-bottom: 1.25rem;
+    }
+    .heading-navy { color: var(--navy); }
+    .heading-white { color: var(--white); }
+    .section-sub {
+      font-size: 1.05rem; color: var(--text-muted);
+      line-height: 1.75; max-width: 600px;
+    }
+
+    /* ── HOW IT WORKS ───────────────────────────── */
+    .how-it-works { background: var(--white); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem; margin-top: 4rem;
+    }
+    .step-card {
+      background: var(--cream); border-radius: 12px; padding: 2rem;
+      position: relative; border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .step-card:hover { border-color: var(--border); }
+    .step-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.5rem; line-height: 1;
+      position: absolute; top: 1.25rem; right: 1.5rem; opacity: 0.12;
+    }
+    .step-card:nth-child(odd) .step-number { color: var(--cardinal); }
+    .step-card:nth-child(even) .step-number { color: var(--gold-dark); }
+    .step-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .step-icon.cardinal-bg { background: var(--cardinal-pale); color: var(--cardinal); }
+    .step-icon.navy-bg    { background: var(--navy-pale);     color: var(--navy); }
+    .step-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem; color: var(--navy); margin-bottom: 0.75rem;
+    }
+    .step-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── FEATURES ───────────────────────────────── */
+    .features { background: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .feature-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 20px rgba(0,33,71,0.07); }
+    .feature-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .tag-navy     { background: var(--navy-pale);     color: var(--navy); }
+    .tag-cardinal { background: var(--cardinal-pale); color: var(--cardinal); }
+    .tag-gold     { background: var(--gold-pale);     color: var(--gold-dark); }
+    .tag-leaf     { background: var(--leaf-pale);     color: var(--leaf); }
+    .feature-card h3 {
+      font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem;
+    }
+    .feature-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── USE CASES ──────────────────────────────── */
+    .use-cases { background: var(--navy); }
+    .use-case-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 4rem;
+    }
+    .use-case {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px; padding: 1.75rem; transition: background 0.2s;
+    }
+    .use-case:hover { background: rgba(255,255,255,0.09); }
+    .use-case-icon { font-size: 1.75rem; margin-bottom: 1rem; display: block; }
+    .use-case h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .use-case p { font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+    /* ── OPEN SOURCE ────────────────────────────── */
+    .open-source { background: var(--white); }
+    .oss-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3rem;
+    }
+    .code-block {
+      background: var(--navy); border-radius: 12px;
+      padding: 1.75rem; font-family: 'Courier New', monospace;
+      font-size: 0.82rem; overflow-x: auto;
+    }
+    .code-block .comment { color: rgba(255,255,255,0.35); }
+    .code-block .keyword { color: #93d4b5; }
+    .code-block .string  { color: #d4c98a; }
+    .code-block .fn      { color: #a8d0f0; }
+    .code-block .line    { display: block; line-height: 1.85; color: rgba(255,255,255,0.82); }
+    .oss-points { list-style: none; margin-top: 2rem; }
+    .oss-points li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.95rem; color: var(--text-muted);
+    }
+    .oss-points li:last-child { border-bottom: none; }
+    .oss-check {
+      width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .oss-check.c { background: var(--cardinal-pale); }
+    .oss-check.g { background: var(--gold-pale); }
+    .oss-check.c svg { color: var(--cardinal); }
+    .oss-check.g svg { color: var(--gold-dark); }
+
+    /* ── RESEARCH STRIP ─────────────────────────── */
+    .research-strip { background: var(--gold-pale); border-top: 1px solid rgba(179,163,105,0.3); border-bottom: 1px solid rgba(179,163,105,0.3); padding: 3.5rem 2rem; }
+    .research-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .research-stat { text-align: center; }
+    .research-stat .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.75rem; color: var(--navy); line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .research-stat .num span { color: var(--cardinal); }
+    .research-stat .label { font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── TEAM ───────────────────────────────────── */
+    .team-section { background: var(--cream); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-top: 4rem;
+    }
+    /* Faculty card — portrait layout */
+    .faculty-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      display: grid; grid-template-columns: auto 1fr;
+    }
+    .faculty-sidebar {
+      width: 7px; background: var(--cardinal);
+    }
+    .faculty-body { padding: 2rem 2rem 2rem 1.75rem; }
+    .faculty-school-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--cardinal-pale); color: var(--cardinal);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+    .faculty-school-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cardinal); }
+    .faculty-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem; color: var(--navy); line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    .faculty-title {
+      font-size: 0.875rem; font-weight: 500; color: var(--cardinal);
+      margin-bottom: 0.2rem;
+    }
+    .faculty-dept {
+      font-size: 0.82rem; color: var(--text-muted);
+      margin-bottom: 1.25rem; line-height: 1.4;
+    }
+    .faculty-bio {
+      font-size: 0.9rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .faculty-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+    .faculty-tag {
+      font-size: 0.72rem; font-weight: 500;
+      background: var(--navy-pale); color: var(--navy);
+      padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(0,33,71,0.12);
+    }
+    .faculty-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .faculty-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; color: var(--cardinal);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .faculty-link:hover { opacity: 0.7; }
+    .faculty-link svg { flex-shrink: 0; }
+
+    /* Center card — landscape layout */
+    .center-card {
+      background: var(--navy); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .center-header {
+      background: var(--gold-dark); padding: 1.25rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .center-header-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(255,255,255,0.75);
+    }
+    .center-gt-badge {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; background: rgba(255,255,255,0.15);
+      color: white; padding: 3px 10px; border-radius: 20px;
+    }
+    .center-body { padding: 2rem; flex: 1; display: flex; flex-direction: column; }
+    .center-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem; color: var(--white); line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+    .center-abbr {
+      font-size: 0.82rem; font-weight: 600; color: var(--gold-light);
+      letter-spacing: 0.05em; margin-bottom: 1.25rem;
+    }
+    .center-desc {
+      font-size: 0.9rem; color: rgba(255,255,255,0.65);
+      line-height: 1.7; margin-bottom: 1.5rem; flex: 1;
+    }
+    .center-pillars {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .center-pillar {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 0.75rem 1rem;
+    }
+    .center-pillar-title {
+      font-size: 0.78rem; font-weight: 600; color: var(--gold-light);
+      margin-bottom: 0.25rem;
+    }
+    .center-pillar-desc {
+      font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.5;
+    }
+    .center-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.82rem; font-weight: 600; color: var(--gold-light);
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .center-link:hover { opacity: 0.75; }
+
+    @media (max-width: 900px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── CTA ────────────────────────────────────── */
+    .cta-section { background: var(--cardinal); text-align: center; }
+    .cta-section .section-heading { color: var(--white); max-width: 600px; margin: 0 auto 1.25rem; }
+    .cta-section .section-sub { color: rgba(255,255,255,0.8); max-width: 520px; margin: 0 auto 2.5rem; }
+    .cta-section .section-eyebrow { color: rgba(255,255,255,0.6); }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--cardinal);
+      padding: 13px 26px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--white);
+      padding: 13px 26px; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer { background: var(--navy); padding: 3.5rem 2rem 2.5rem; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 3rem;
+    }
+    .footer-brand .nav-logo { color: var(--white); }
+    .footer-tagline {
+      font-size: 0.85rem; color: rgba(255,255,255,0.4);
+      margin-top: 0.75rem; max-width: 240px; line-height: 1.6;
+    }
+    .footer-collab {
+      display: flex; gap: 1rem; margin-top: 1.25rem;
+    }
+    .footer-badge {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+    }
+    .footer-badge.ua { background: var(--cardinal); color: var(--white); }
+    .footer-badge.gt { background: var(--gold-dark); color: var(--white); }
+    .footer-links h4 {
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: rgba(255,255,255,0.38); margin-bottom: 1rem;
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a {
+      font-size: 0.875rem; color: rgba(255,255,255,0.6);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1200px; margin: 2.5rem auto 0;
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; min-height: auto; }
+      .hero-art { order: -1; }
+      .hero-art svg { max-width: 300px; }
+      .oss-layout { grid-template-columns: 1fr; gap: 2rem; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .collab-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .collab-divider { display: none; }
+      .inst-banner { gap: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- INSTITUTION BANNER -->
+<div class="inst-banner">
+  <div class="inst-item ua">
+    <div class="inst-dot ua"></div>
+    University of Arizona
+  </div>
+  <div class="inst-divider"></div>
+  <div class="inst-item gt">
+    <div class="inst-dot gt"></div>
+    ARTISAN Center · Georgia Tech
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2c0 0-5 3.5-5 7.5a5 5 0 0 0 10 0C15 5.5 10 2 10 2z" fill="#B3A369"/>
+        <path d="M10 2v10" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Food is Medicine
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#use-cases">Who it's for</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="https://github.com/food-is-medicine/food-is-medicine.github.io" class="nav-cta" target="_blank" rel="noopener">GitHub →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<main>
+<section style="padding:0; background: var(--cream);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-pill ua">Univ. of Arizona</span>
+        <span class="eyebrow-sep">×</span>
+        <span class="eyebrow-pill gt">Georgia Tech</span>
+      </div>
+      <h1>Food is the <span class="accent-red">most powerful</span> medicine we have</h1>
+      <p class="hero-desc">
+        A personalized, AI-powered tool helping community nutrition programs match patients with healing foods — grounded in evidence, culture, and access.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/food-is-medicine/food-is-medicine.github.io" target="_blank" rel="noopener" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+        <a href="#how-it-works" class="btn-secondary">Learn more ↓</a>
+      </div>
+    </div>
+
+    <!-- HERO SVG — bowl with dual-school color palette -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background ring -->
+        <circle cx="260" cy="240" r="195" fill="#e8edf5" opacity="0.6"/>
+        <!-- Bowl shadow -->
+        <ellipse cx="260" cy="318" rx="158" ry="22" fill="#002147" opacity="0.07"/>
+        <!-- Bowl body -->
+        <path d="M102 272 Q108 348 260 358 Q412 348 418 272 Z" fill="#003366"/>
+        <!-- Bowl rim -->
+        <path d="M102 272 Q112 252 260 260 Q408 252 418 272 Z" fill="#002147"/>
+
+        <!-- Leafy greens — left -->
+        <g transform="translate(150,224)">
+          <path d="M0 0 Q28-38 58 0 Q28 10 0 0Z" fill="#2a6647" opacity="0.9"/>
+          <path d="M4-5 Q32-43 62-5 Q32 6 4-5Z" fill="#3d8a5e" opacity="0.65"/>
+          <line x1="29" y1="-17" x2="29" y2="5" stroke="#1a4731" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Carrot — UA Cardinal family -->
+        <g transform="translate(214,196) rotate(-18)">
+          <path d="M0 0 L11 58 L-11 58 Z" fill="#CC0033"/>
+          <path d="M-2 2 Q-7-16 -3-30" stroke="#2a6647" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M0 0 Q1-18 5-28" stroke="#3d8a5e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M2 1 Q9-13 7-26" stroke="#2a6647" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Tomato — Cardinal red -->
+        <g transform="translate(298,208)">
+          <circle cx="0" cy="18" r="26" fill="#CC0033"/>
+          <circle cx="-7" cy="12" r="7" fill="#e8204a" opacity="0.4"/>
+          <path d="M0-2 Q-5-12-3-22 M0-2 Q4-10 5-20 M0-2 Q9-7 13-17" stroke="#2a6647" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Corn — GT Gold -->
+        <g transform="translate(343,230) rotate(10)">
+          <path d="M0 0 Q8 30 2 60 Q-2 30 0 0Z" fill="#B3A369"/>
+          <path d="M-2 8 Q-14 14 -12 28 Q0 22 2 8Z" fill="#8a7c4e" opacity="0.7"/>
+          <path d="M2 8 Q14 14 12 28 Q0 22 2 8Z" fill="#d4c98a" opacity="0.6"/>
+          <path d="M-1 28 Q-12 32 -10 44 Q0 38 1 28Z" fill="#8a7c4e" opacity="0.7"/>
+          <path d="M1 28 Q12 32 10 44 Q0 38 1 28Z" fill="#d4c98a" opacity="0.6"/>
+          <path d="M0-2 Q-6-14 -4-26" stroke="#3d8a5e" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M0-2 Q4-12 4-24" stroke="#4fa06e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Blueberries — navy -->
+        <g transform="translate(167,252)">
+          <circle cx="0" cy="0" r="10" fill="#003366"/>
+          <circle cx="16" cy="-3" r="9" fill="#002147"/>
+          <circle cx="8" cy="-15" r="8" fill="#003366"/>
+          <circle cx="-3" cy="-13" r="7" fill="#002a5c"/>
+          <circle cx="0" cy="0" r="2.5" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="16" cy="-3" r="2" fill="rgba(255,255,255,0.15)"/>
+        </g>
+
+        <!-- Herb sprig -->
+        <g transform="translate(128,265)">
+          <path d="M0 18 Q4-2 0-18" stroke="#4fa06e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <ellipse cx="-7" cy="5" rx="6" ry="3.5" fill="#4fa06e" transform="rotate(-30,-7,5)"/>
+          <ellipse cx="7" cy="-4" rx="6" ry="3.5" fill="#3d8a5e" transform="rotate(30,7,-4)"/>
+          <ellipse cx="-5" cy="-12" rx="5" ry="3" fill="#4fa06e" transform="rotate(-20,-5,-12)"/>
+        </g>
+
+        <!-- Nutrition badge ring -->
+        <g transform="translate(260,138)">
+          <circle cx="0" cy="0" r="64" fill="none" stroke="#002147" stroke-width="0.8" stroke-dasharray="3 7" opacity="0.2"/>
+          <!-- Badge: top — navy -->
+          <g transform="translate(0,-70)">
+            <rect x="-44" y="-13" width="88" height="26" rx="13" fill="#002147"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="white">Anti-inflammatory</text>
+          </g>
+          <!-- Badge: left — cardinal -->
+          <g transform="translate(-75,-8)">
+            <rect x="-30" y="-12" width="60" height="24" rx="12" fill="white" stroke="#CC0033" stroke-width="1"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#CC0033">Heart health</text>
+          </g>
+          <!-- Badge: right — gold -->
+          <g transform="translate(75,-8)">
+            <rect x="-28" y="-12" width="56" height="24" rx="12" fill="white" stroke="#B3A369" stroke-width="1.2"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#8a7c4e">Fiber ✓</text>
+          </g>
+          <!-- Badge: lower left — leaf -->
+          <g transform="translate(-54,58)">
+            <rect x="-30" y="-12" width="60" height="24" rx="12" fill="white" stroke="#2a6647" stroke-width="1"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#2a6647">Gut health</text>
+          </g>
+          <!-- Badge: lower right -->
+          <g transform="translate(56,58)">
+            <rect x="-34" y="-12" width="68" height="24" rx="12" fill="white" stroke="#003366" stroke-width="1"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#003366">Vitamin C ✓</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATION STRIP -->
+<div class="collab-strip">
+  <div class="collab-inner">
+    <div class="collab-school">
+      <div class="collab-badge ua">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-label="University of Arizona">
+          <text x="13" y="19" text-anchor="middle" font-family="serif" font-size="18" font-weight="700" fill="white">A</text>
+        </svg>
+      </div>
+      <div class="collab-school-name">University of Arizona</div>
+      <div class="collab-school-sub ua">Tucson, AZ · Mel & Enid Zuckerman College of Public Health</div>
+    </div>
+
+    <div class="collab-divider">
+      <div class="collab-x">×</div>
+      <div class="collab-label">Collaboration</div>
+    </div>
+
+    <div class="collab-school">
+      <div class="collab-badge gt">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-label="Georgia Tech">
+          <text x="13" y="19" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="white">GT</text>
+        </svg>
+      </div>
+      <div class="collab-school-name">ARTISAN Center</div>
+      <div class="collab-school-sub gt">Georgia Institute of Technology · Atlanta, GA</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner">
+    <p class="section-eyebrow eyebrow-navy">How it works</p>
+    <h2 class="section-heading heading-navy">From patient profile to personalized food plan</h2>
+    <p class="section-sub">Care coordinators enter a few key details. The tool handles the rest — surfacing evidence-based food recommendations tailored to each person.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-icon cardinal-bg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Profile the patient</h3>
+        <p>Enter health conditions, dietary restrictions, cultural background, and local food access — SNAP eligibility, nearby stores, food pantries.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-icon navy-bg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Match to evidence</h3>
+        <p>Cross-references a curated database of food-condition relationships, drawing on peer-reviewed nutrition science and ARTISAN-developed AI models.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-icon cardinal-bg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Deliver a food plan</h3>
+        <p>Generate a printable, plain-language food plan with specific foods, preparation tips, and culturally familiar recipes — ready to hand to the patient.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-icon navy-bg">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Track outcomes</h3>
+        <p>Follow up across visits to log adherence, lab values, and patient-reported wellbeing — building a longitudinal picture of what's working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <p class="section-eyebrow eyebrow-cardinal">Features</p>
+    <h2 class="section-heading heading-navy">Designed for the realities of community health work</h2>
+    <p class="section-sub">Built with input from community health workers, dietitians, and the people they serve — a practical field tool, not a clinical ivory tower.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-tag tag-cardinal">Personalization</span>
+        <h3>Condition-matched recommendations</h3>
+        <p>Foods matched to specific diagnoses — diabetes, hypertension, anemia, obesity, depression — with adjustments for polypharmacy and comorbidities.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag tag-navy">Access</span>
+        <h3>SNAP-budget and pantry aware</h3>
+        <p>Recommendations stay within realistic budgets and flag which foods are available at food banks, community gardens, or local farmers markets.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag tag-gold">Culture</span>
+        <h3>Culturally responsive food lists</h3>
+        <p>Search by cuisine tradition — West African, South Asian, Mexican, Caribbean, Indigenous — to surface familiar ingredients patients will actually cook.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag tag-leaf">Evidence</span>
+        <h3>Grounded in nutrition science</h3>
+        <p>Every recommendation links to supporting evidence — from the USDA food database to peer-reviewed studies — so care teams can explain the why.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag tag-cardinal">Output</span>
+        <h3>Printable, multilingual plans</h3>
+        <p>Generate plain-language food plans in English, Spanish, and more — formatted for low health literacy and ready to print or share digitally.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag tag-navy">AI-Powered</span>
+        <h3>ARTISAN AI model registry</h3>
+        <p>Runs on curated, benchmarked AI models from the ARTISAN center — with an open registry so community programs contribute local food data back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases" id="use-cases">
+  <div class="section-inner">
+    <p class="section-eyebrow" style="color:rgba(255,255,255,0.45);">Who it's for</p>
+    <h2 class="section-heading heading-white">Meeting people where they are</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">Food is Medicine serves the full ecosystem of community nutrition programs — wherever the work happens.</p>
+    <div class="use-case-list">
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">🏥</span>
+        <h3>Community health centers</h3>
+        <p>FQHCs and free clinics using food prescriptions alongside medical care to address chronic disease in underserved populations.</p>
+      </div>
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">🌱</span>
+        <h3>Food pharmacies</h3>
+        <p>Programs dispensing groceries alongside prescriptions — produce prescriptions, medically tailored meals, and food as a therapeutic intervention.</p>
+      </div>
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">👩‍👧</span>
+        <h3>WIC & nutrition programs</h3>
+        <p>Supplemental nutrition programs supporting infants, children, and pregnant people with evidence-based food guidance matched to individual needs.</p>
+      </div>
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">🏫</span>
+        <h3>School health programs</h3>
+        <p>School nurses and community liaisons supporting students and families navigating food insecurity and diet-related conditions.</p>
+      </div>
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">🧪</span>
+        <h3>Researchers & evaluators</h3>
+        <p>Public health researchers studying dietary interventions — with built-in outcome tracking and data export for analysis.</p>
+      </div>
+      <div class="use-case">
+        <span class="use-case-icon" aria-hidden="true">🤝</span>
+        <h3>Community navigators</h3>
+        <p>Promotoras, patient navigators, and CHWs who bridge clinical recommendations to lived reality — with tools that respect cultural context and language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH STATS -->
+<div class="research-strip" id="research">
+  <div class="research-grid">
+    <div class="research-stat">
+      <div class="num">80<span>%</span></div>
+      <div class="label">of chronic disease is influenced by diet and lifestyle factors</div>
+    </div>
+    <div class="research-stat">
+      <div class="num">3<span>×</span></div>
+      <div class="label">higher adherence when recommendations are culturally appropriate</div>
+    </div>
+    <div class="research-stat">
+      <div class="num">$1<span>:</span>$7</div>
+      <div class="label">return on investment for food-as-medicine interventions in community settings</div>
+    </div>
+    <div class="research-stat">
+      <div class="num">2<span>+</span></div>
+      <div class="label">research institutions combining AI, nutrition science, and community health</div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <p class="section-eyebrow eyebrow-navy">The team</p>
+    <h2 class="section-heading heading-navy">Research leadership</h2>
+    <p class="section-sub">A collaboration between precision nutrition scientists and AI research engineers — bridging the gap between cutting-edge omics science and community health programs.</p>
+
+    <div class="team-grid">
+
+      <!-- FACULTY CARD: Dr. Sridevi Krishnan -->
+      <div class="faculty-card">
+        <div class="faculty-sidebar"></div>
+        <div class="faculty-body">
+          <div class="faculty-school-badge">
+            <span class="dot"></span>
+            University of Arizona
+          </div>
+          <div class="faculty-name">Dr. Sridevi Krishnan</div>
+          <div class="faculty-title">Assistant Professor</div>
+          <div class="faculty-dept">School of Nutritional Sciences and Wellness<br>College of Agriculture, Life & Environmental Sciences</div>
+          <p class="faculty-bio">
+            Dr. Krishnan leads a precision nutrition research program at UA focused on quantifying human variability in response to dietary interventions. Her work integrates glycoproteomics, multi-omic systems biology, and machine learning to understand how diet and protein glycosylation interact in metabolic disease — including type 2 diabetes and cardiovascular disease.
+          </p>
+          <div class="faculty-tags">
+            <span class="faculty-tag">Precision Nutrition</span>
+            <span class="faculty-tag">Glycoproteomics</span>
+            <span class="faculty-tag">Multi-omics</span>
+            <span class="faculty-tag">Systems Biology</span>
+            <span class="faculty-tag">Machine Learning</span>
+            <span class="faculty-tag">Metabolic Disease</span>
+          </div>
+          <div class="faculty-links">
+            <a href="https://snsw.arizona.edu/person/sridevi-krishnan-msc-phd" target="_blank" rel="noopener" class="faculty-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Faculty profile
+            </a>
+            <a href="mailto:skrishnan@arizona.edu" class="faculty-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              skrishnan@arizona.edu
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER CARD: ARTISAN at GT -->
+      <div class="center-card">
+        <div class="center-header">
+          <div class="center-header-label">Georgia Institute of Technology</div>
+          <div class="center-gt-badge">Atlanta, GA</div>
+        </div>
+        <div class="center-body">
+          <div class="center-name">Center for Artificial Intelligence in Science and Engineering</div>
+          <div class="center-abbr">ARTISAN · College of Computing × IDEaS</div>
+          <p class="center-desc">
+            ARTISAN accelerates advances in science and engineering by integrating cutting-edge AI techniques with large-scale cyberinfrastructure. A joint center between Georgia Tech's College of Computing and the Institute for Data Engineering and Science, ARTISAN brings expertise in AI-driven scientific discovery, interpretable machine learning, and distributed computing systems — including the Nexus supercomputer — to the Food is Medicine project.
+          </p>
+          <div class="center-pillars">
+            <div class="center-pillar">
+              <div class="center-pillar-title">AI-Driven Solutions</div>
+              <div class="center-pillar-desc">Specialized ML for protein modeling, metabolomics, and population health</div>
+            </div>
+            <div class="center-pillar">
+              <div class="center-pillar-title">Cyberinfrastructure</div>
+              <div class="center-pillar-desc">Scalable distributed systems powering AI and scientific computing</div>
+            </div>
+            <div class="center-pillar">
+              <div class="center-pillar-title">Interpretable AI</div>
+              <div class="center-pillar-desc">Models that explain their recommendations for clinical trust</div>
+            </div>
+            <div class="center-pillar">
+              <div class="center-pillar-title">Open Registry</div>
+              <div class="center-pillar-desc">Curated, benchmarked AI model registry for community programs</div>
+            </div>
+          </div>
+          <a href="https://artisan.research.gatech.edu/" target="_blank" rel="noopener" class="center-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Visit ARTISAN at Georgia Tech
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section class="open-source" id="open-source">
+  <div class="section-inner">
+    <p class="section-eyebrow eyebrow-gold">Open Source</p>
+    <h2 class="section-heading heading-navy">Built in the open, for the public good</h2>
+    <div class="oss-layout">
+      <div>
+        <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.75; margin-bottom:2rem;">
+          Food is Medicine is open-source software — free to deploy, adapt, and extend. Community programs retain their data. Contributions of local food knowledge, recipes, and outcome evidence flow back to everyone.
+        </p>
+        <ul class="oss-points">
+          <li>
+            <div class="oss-check c"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="#CC0033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            MIT licensed — deploy on your own infrastructure, no vendor lock-in
+          </li>
+          <li>
+            <div class="oss-check g"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="#8a7c4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            HIPAA-conscious architecture — patient data stays with your program
+          </li>
+          <li>
+            <div class="oss-check c"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="#CC0033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Open model registry — contribute local food and outcome data back to the community
+          </li>
+          <li>
+            <div class="oss-check g"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="#8a7c4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Active community of dietitians, developers, and community health workers
+          </li>
+          <li>
+            <div class="oss-check c"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-5" stroke="#CC0033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Documented API for integration with EHR and care management systems
+          </li>
+        </ul>
+        <a href="https://github.com/food-is-medicine/food-is-medicine.github.io" target="_blank" rel="noopener" class="btn-primary" style="margin-top:2rem; display:inline-flex;">
+          View repository →
+        </a>
+      </div>
+      <div class="code-block" aria-label="Example Python API usage">
+        <span class="line"><span class="comment"># Install</span></span>
+        <span class="line"><span class="keyword">pip install</span> food-is-medicine</span>
+        <span class="line"> </span>
+        <span class="line"><span class="comment"># Get personalized recommendations</span></span>
+        <span class="line"><span class="keyword">from</span> fim <span class="keyword">import</span> <span class="fn">FoodRecommender</span></span>
+        <span class="line"> </span>
+        <span class="line">rec = <span class="fn">FoodRecommender</span>()</span>
+        <span class="line"> </span>
+        <span class="line">plan = rec.<span class="fn">recommend</span>(</span>
+        <span class="line">  conditions=[<span class="string">"type2_diabetes"</span>,</span>
+        <span class="line">              <span class="string">"hypertension"</span>],</span>
+        <span class="line">  budget=<span class="string">"snap"</span>,</span>
+        <span class="line">  cuisine_pref=<span class="string">"mexican"</span>,</span>
+        <span class="line">  language=<span class="string">"es"</span>,</span>
+        <span class="line">  registry=<span class="string">"artisan-v1"</span></span>
+        <span class="line">)</span>
+        <span class="line"> </span>
+        <span class="line">plan.<span class="fn">export_pdf</span>(<span class="string">"patient_plan.pdf"</span>)</span>
+        <span class="line"><span class="comment"># → Personalized, printable food plan</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner" style="text-align:center;">
+    <p class="section-eyebrow" style="text-align:center; color:rgba(255,255,255,0.6);">Get involved</p>
+    <h2 class="section-heading" style="color:white; text-align:center; max-width:600px; margin:0 auto 1.25rem;">Help us build the nutrition tool community health deserves</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.8); text-align:center; max-width:520px; margin:0 auto 2.5rem;">Whether you're a dietitian, developer, community health worker, or someone who's lived it — your perspective makes this tool better.</p>
+    <div class="cta-actions">
+      <a href="https://github.com/food-is-medicine/food-is-medicine.github.io" target="_blank" rel="noopener" class="btn-white">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        Star on GitHub
+      </a>
+      <a href="https://github.com/food-is-medicine/food-is-medicine.github.io/issues" target="_blank" rel="noopener" class="btn-outline-white">
+        Open an issue
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2c0 0-5 3.5-5 7.5a5 5 0 0 0 10 0C15 5.5 10 2 10 2z" fill="#B3A369"/>
+            <path d="M10 2v10" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        Food is Medicine
+      </a>
+      <p class="footer-tagline">Personalized nutrition tools for community health programs, built in the open.</p>
+      <div class="footer-collab">
+        <span class="footer-badge ua">U of A</span>
+        <span class="footer-badge gt">Georgia Tech</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/food-is-medicine/food-is-medicine.github.io" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/food-is-medicine/food-is-medicine.github.io/issues" target="_blank" rel="noopener">Issues</a></li>
+        <li><a href="https://github.com/food-is-medicine/food-is-medicine.github.io/discussions" target="_blank" rel="noopener">Discussions</a></li>
+        <li><a href="#">Contributing</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Food database</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Case studies</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Institutions</h4>
+      <ul>
+        <li><a href="https://publichealth.arizona.edu" target="_blank" rel="noopener">UA Public Health</a></li>
+        <li><a href="https://research.gatech.edu/artisan" target="_blank" rel="noopener">ARTISAN at GT</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Food is Medicine. Open source under the <a href="https://github.com/food-is-medicine/food-is-medicine.github.io/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. A collaboration between the University of Arizona and Georgia Tech.</span>
+    <span>Built with 🌱 for community health</span>
+  </div>
+</footer>
+
+</body>
+</html>
